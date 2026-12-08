@@ -5,7 +5,7 @@
 <script src="https://cdn.tailwindcss.com"></script>
 <script>tailwind.config={theme:{extend:{colors:{teal:{50:'var(--teal-50)',100:'var(--teal-100)',200:'var(--teal-200)',300:'var(--teal-300)',400:'var(--teal-400)',500:'var(--teal-500)',600:'var(--teal-600)',700:'var(--teal-700)',800:'var(--teal-800)',900:'var(--teal-900)',950:'var(--teal-950)'},slate:{50:'var(--neutral-50)',100:'var(--neutral-100)',200:'var(--neutral-200)',300:'var(--neutral-300)',400:'var(--neutral-400)',500:'var(--neutral-500)',600:'var(--neutral-600)',700:'var(--neutral-700)',800:'var(--neutral-800)',900:'var(--neutral-900)',950:'var(--neutral-950)'}}}}}</script>
 <script src="https://unpkg.com/lucide@latest"></script><title>Rotask</title>
-<script>try{const p=JSON.parse(localStorage.getItem('rotask_prefs')||'{}'),r=document.documentElement;if(p.app_theme)r.dataset.theme=p.app_theme;if(p.app_typography)r.dataset.font=p.app_typography;if(p.app_text_scale)r.dataset.scale=p.app_text_scale}catch{}</script>
+<script>try{const p=JSON.parse(localStorage.getItem('rotask_prefs')||'{}'),r=document.documentElement;if(p.app_theme)r.dataset.theme=p.app_theme;if(p.app_typography)r.dataset.font=p.app_typography;if(p.app_text_scale)r.dataset.scale=p.app_text_scale;if(p.app_today_style)r.dataset.todayStyle=p.app_today_style}catch{}</script>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 192 192'%3E%3Crect x='7' y='7' width='178' height='178' rx='42' fill='%230f766e' stroke='white' stroke-width='14'/%3E%3Cpath d='M57 43h58l20 20v76a10 10 0 0 1-10 10H57a10 10 0 0 1-10-10V53a10 10 0 0 1 10-10Z' fill='%230f172a' stroke='%2399f6e4' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M115 43v21h20M65 102l13 13 27-30M65 132h53' fill='none' stroke='white' stroke-width='9' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E">
 <style>
 :root{--accent-soft:#f0fdfa;--accent-base:#0f766e;--accent-dark:#042f2e;--accent-bar:var(--teal-900);--color-primary:var(--accent-base);--color-primary-hover:var(--teal-800);--color-primary-light:var(--teal-50);--color-primary-border:var(--teal-200);--surface:#fff;--input-bg:#f8fafc;--ink:var(--neutral-900);--font-family:ui-rounded,"Avenir Next","Segoe UI",sans-serif;--app-font-scale:100%;--neutral-50:#f8fafc;--neutral-100:#f1f5f9;--neutral-200:#e2e8f0;--neutral-300:#cbd5e1;--neutral-400:#94a3b8;--neutral-500:#64748b;--neutral-600:#475569;--neutral-700:#334155;--neutral-800:#1e293b;--neutral-900:#0f172a;--neutral-950:#020617;--teal-50:var(--accent-soft);--teal-100:color-mix(in srgb,var(--accent-base) 14%,var(--accent-soft));--teal-200:color-mix(in srgb,var(--accent-base) 29%,var(--accent-soft));--teal-300:color-mix(in srgb,var(--accent-base) 43%,var(--accent-soft));--teal-400:color-mix(in srgb,var(--accent-base) 57%,var(--accent-soft));--teal-500:color-mix(in srgb,var(--accent-base) 71%,var(--accent-soft));--teal-600:color-mix(in srgb,var(--accent-base) 86%,var(--accent-soft));--teal-700:var(--accent-base);--teal-800:color-mix(in srgb,var(--accent-dark) 33%,var(--accent-base));--teal-900:color-mix(in srgb,var(--accent-dark) 67%,var(--accent-base));--teal-950:var(--accent-dark)}
@@ -29,50 +29,109 @@ details summary::-webkit-details-marker{display:none}details summary{list-style:
 .group-today-acc[open] .details-arrow{transform:rotate(90deg)}
 .subgroup-acc[open] .subgroup-chevron{transform:rotate(90deg)}
 .planner-acc[open] .planner-chevron{transform:rotate(90deg)}
-#daily-planner-panel[data-mode=view] .planner-only-edit{display:none}
-#daily-planner-panel[data-mode=edit] .planner-only-view{display:none}
-#daily-planner-panel[data-mode=edit]{border-color:#f59e0b}
+.planner-panel[data-mode=view] .planner-only-edit{display:none}
+.planner-panel[data-mode=edit] .planner-only-view{display:none}
+.planner-panel[data-mode=edit]{border-color:#f59e0b}
+.planner-add-section[open] .planner-add-chevron{transform:rotate(90deg)}
+
+
+/* Przycisk "+ Dodaj" w nagłówku - wygląd zgodny ze stylem menu "Dzisiaj" */
+.qa{display:inline-flex;align-items:center;justify-content:center;gap:.3rem;font-weight:800;font-size:.8rem;line-height:1;transition:transform .15s,box-shadow .15s,background .15s;-webkit-tap-highlight-color:transparent}
+.qa:active{transform:scale(.94)}
+.qa.hidden{display:none}
+.qa-plus{width:1rem;height:1rem;flex-shrink:0}
+.qa,:root[data-today-style="classic"] .qa{height:2.1rem;padding:0 .9rem 0 .7rem;border-radius:.75rem;background:var(--accent-base);color:#fff;box-shadow:0 2px 6px rgb(15 23 42/.15)}
+:root[data-today-style="bento"] .qa{height:2.5rem;padding:0 1.15rem 0 .95rem;border-radius:999px;font-size:.9rem;background:linear-gradient(135deg,var(--teal-600),var(--accent-base));box-shadow:0 8px 18px color-mix(in srgb,var(--accent-base) 40%,transparent)}
+:root[data-today-style="flat"] .qa,:root[data-today-style="glass"] .qa,:root[data-today-style="dark"] .qa{width:2.85rem;height:2.85rem;padding:0;border-radius:999px}
+:root[data-today-style="flat"] .qa-label,:root[data-today-style="glass"] .qa-label,:root[data-today-style="dark"] .qa-label{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+:root[data-today-style="flat"] .qa-plus,:root[data-today-style="glass"] .qa-plus,:root[data-today-style="dark"] .qa-plus{width:1.45rem;height:1.45rem}
+:root[data-today-style="flat"] .qa{background:var(--teal-50);color:var(--accent-base);border:1px solid var(--neutral-200);box-shadow:0 4px 12px rgb(15 23 42/.12)}
+:root[data-today-style="glass"] .qa{background:linear-gradient(145deg,rgb(255 255 255/.85),rgb(224 231 255/.6));color:var(--accent-base);border:1px solid rgb(255 255 255/.9);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 8px 20px rgb(15 23 42/.12),inset 0 1px 0 #fff}
+:root[data-today-style="dark"] .qa{background:#0f172a;color:#34d399;border:2px solid #34d399;box-shadow:0 0 14px rgb(52 211 153/.55)}
+/* Zakładki widoku "Dzisiaj": jedna kategoria naraz. Styl wybierany w Ustawieniach (data-today-style na <html>). */
+#today-view[data-tab="now"] [data-today-tab]:not([data-today-tab~="now"]),
+#today-view[data-tab="overdue"] [data-today-tab]:not([data-today-tab~="overdue"]),
+#today-view[data-tab="plan"] [data-today-tab]:not([data-today-tab~="plan"]),
+#today-view[data-tab="tasks"] [data-today-tab]:not([data-today-tab~="tasks"]){display:none !important}
+.today-tabs{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:.5rem;margin-bottom:1.25rem}
+:root[data-today-style="classic"] .today-tabs{display:none}
+.tt{position:relative;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:.3rem;min-height:5.75rem;padding:.6rem .3rem;border-radius:1rem;text-align:center;font-weight:800;line-height:1.15;transition:transform .15s,box-shadow .15s,background .15s,border-color .15s;-webkit-tap-highlight-color:transparent}
+.tt:active{transform:scale(.97)}
+.tt-icon{width:1.55rem;height:1.55rem;flex-shrink:0}
+.tt-label{font-size:.72rem}
+.tt-short,.tt-num{display:none}
+.tt[data-tab="now"]{--tt-c:#6366f1}.tt[data-tab="overdue"]{--tt-c:#ef4444}.tt[data-tab="plan"]{--tt-c:#10b981}.tt[data-tab="tasks"]{--tt-c:#14b8a6}
+/* 1. Modern Flat */
+:root[data-today-style="flat"] .tt{background:var(--surface);color:var(--neutral-800);border:1px solid var(--neutral-200);box-shadow:0 1px 3px rgb(15 23 42/.08),0 4px 12px rgb(15 23 42/.05)}
+:root[data-today-style="flat"] .tt-icon{color:var(--accent-base)}
+:root[data-today-style="flat"] .tt[data-tab="overdue"] .tt-icon{color:#ea580c}
+:root[data-today-style="flat"] .tt-long{display:none}
+:root[data-today-style="flat"] .tt-short{display:inline;font-size:.85rem}
+:root[data-today-style="flat"] .tt-count{font-size:.75rem;font-weight:600;color:var(--neutral-500)}
+:root[data-today-style="flat"] .tt-count::before{content:"("}:root[data-today-style="flat"] .tt-count::after{content:")"}
+:root[data-today-style="flat"] .tt.is-active{background:var(--accent-base);color:#fff;border-color:transparent;box-shadow:0 6px 16px color-mix(in srgb,var(--accent-base) 35%,transparent)}
+:root[data-today-style="flat"] .tt.is-active .tt-icon,:root[data-today-style="flat"] .tt.is-active .tt-count{color:#fff}
+/* 2. Bento Grid */
+:root[data-today-style="bento"] .tt{padding:0;gap:0;overflow:hidden;min-height:7rem;justify-content:stretch;border:2px solid transparent;box-shadow:0 4px 14px rgb(15 23 42/.08)}
+:root[data-today-style="bento"] .tt-icon,:root[data-today-style="bento"] .tt-count{display:none}
+:root[data-today-style="bento"] .tt-num{display:flex;flex:1;align-items:center;justify-content:center;width:100%;font-size:1.9rem;font-weight:900}
+:root[data-today-style="bento"] .tt-label{width:100%;padding:.45rem .2rem;font-size:.68rem;background:rgb(255 255 255/.45)}
+:root[data-today-style="bento"] .tt[data-tab="now"]{background:#e0e7ff;color:#1e1b4b}
+:root[data-today-style="bento"] .tt[data-tab="overdue"]{background:#fde2dd;color:#7f1d1d}
+:root[data-today-style="bento"] .tt[data-tab="plan"]{background:#d1fae5;color:#064e3b}
+:root[data-today-style="bento"] .tt[data-tab="tasks"]{background:#1e293b;color:#fff}
+:root[data-today-style="bento"] .tt[data-tab="tasks"] .tt-label{background:rgb(255 255 255/.08)}
+:root[data-today-style="bento"] .tt.is-active{border-color:var(--accent-base);transform:translateY(-2px);box-shadow:0 0 0 3px color-mix(in srgb,var(--accent-base) 30%,transparent),0 8px 18px rgb(15 23 42/.12)}
+/* 3. Soft Glass */
+:root[data-today-style="glass"] .tt{color:var(--neutral-800);border:1px solid rgb(255 255 255/.75);box-shadow:0 8px 20px rgb(15 23 42/.08),inset 0 1px 0 rgb(255 255 255/.8);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px)}
+:root[data-today-style="glass"] .tt[data-tab="now"]{background:linear-gradient(145deg,#ccfbf1d9,#e0f2fed9)}
+:root[data-today-style="glass"] .tt[data-tab="overdue"]{background:linear-gradient(145deg,#fdba74,#f87171);color:#431407}
+:root[data-today-style="glass"] .tt[data-tab="plan"]{background:linear-gradient(145deg,#fef3c7d9,#e0f2fed9)}
+:root[data-today-style="glass"] .tt[data-tab="tasks"]{background:linear-gradient(145deg,#ede9fed9,#fbcfe8d9)}
+:root[data-today-style="glass"] .tt-icon{color:var(--accent-base)}
+:root[data-today-style="glass"] .tt[data-tab="overdue"] .tt-icon{color:#9a3412}
+:root[data-today-style="glass"] .tt-count{position:absolute;top:-.4rem;right:-.25rem;display:flex;min-width:1.45rem;height:1.45rem;align-items:center;justify-content:center;padding:0 .3rem;border-radius:999px;background:#ef4444;color:#fff;font-size:.7rem;box-shadow:0 2px 6px rgb(239 68 68/.45)}
+:root[data-today-style="glass"] .tt[data-zero] .tt-count{display:none}
+:root[data-today-style="glass"] .tt.is-active{outline:2px solid var(--accent-base);outline-offset:1px;box-shadow:0 10px 24px color-mix(in srgb,var(--accent-base) 30%,transparent)}
+/* 4. Dark Active */
+:root[data-today-style="dark"] .today-tabs{background:#0f172a;padding:.6rem;border-radius:1.25rem;box-shadow:0 6px 18px rgb(15 23 42/.25)}
+:root[data-today-style="dark"] .tt{background:#1e293b;color:#e2e8f0;border:2px solid #334155}
+:root[data-today-style="dark"] .tt-icon{color:var(--tt-c)}
+:root[data-today-style="dark"] .tt-count{font-size:.65rem;font-weight:700;color:#94a3b8}
+:root[data-today-style="dark"] .tt.is-active{border-color:var(--tt-c);box-shadow:0 0 14px color-mix(in srgb,var(--tt-c) 55%,transparent)}
+:root[data-today-style="dark"] .tt.is-active .tt-label{color:var(--tt-c)}
 </style>
 </head>
 <body class="min-h-screen bg-slate-50 text-slate-800">
 <main class="mx-auto min-h-screen max-w-3xl pb-24">
-<header class="sticky top-0 z-20 flex items-center justify-between border-b border-slate-200 bg-slate-50/95 px-4 py-4 backdrop-blur">
+<header class="sticky top-0 z-20 grid grid-cols-[1fr_auto_1fr] items-center gap-2 border-b border-slate-200 bg-slate-50/95 px-4 py-4 backdrop-blur">
   <h1 id="title" class="text-2xl font-extrabold tracking-tight text-slate-900">Dzisiaj</h1>
-  <!-- Szybkie dodawanie w stałej belce (tylko widok "Dzisiaj"): zawsze widoczne, także po przewinięciu listy -->
-  <div class="flex items-center gap-2">
-    <button id="quick-add-btn" type="button" title="Dodaj nowe zadanie lub wydarzenie" aria-label="Dodaj nowe zadanie lub wydarzenie" class="inline-flex h-8 items-center gap-1 rounded-xl bg-teal-700 pl-2 pr-3 text-xs font-extrabold text-white shadow-sm transition hover:bg-teal-800 active:scale-95">
-      <span class="text-base leading-none">+</span>Dodaj
-    </button>
-    <div id="date" class="rounded-xl border border-teal-200/80 bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-900 shadow-sm"></div>
-  </div>
+  <!-- Szybkie dodawanie w stałej belce (tylko widok "Dzisiaj"); wygląd dopasowany do stylu menu "Dzisiaj" (.qa w CSS) -->
+  <button id="quick-add-btn" type="button" title="Dodaj nowe zadanie lub wydarzenie" aria-label="Dodaj nowe zadanie lub wydarzenie" class="qa">
+    <svg class="qa-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg><span class="qa-label">Dodaj</span>
+  </button>
+  <div id="date" class="justify-self-end rounded-xl border border-teal-200/80 bg-teal-50 px-3 py-1.5 text-xs font-extrabold text-teal-900 shadow-sm"></div>
 </header>
 
 <section id="today-view" class="view px-4 py-5">
-  <details id="daily-planner-panel" data-mode="view" data-accordion-id="today-planner" data-accordion-default="open" class="planner-acc mb-5 overflow-hidden rounded-xl border border-teal-900 bg-white shadow-sm" open>
-    <summary class="flex cursor-pointer select-none flex-wrap items-center gap-2 bg-teal-900 px-3 py-2 text-white">
-      <i data-lucide="chevron-right" class="planner-chevron h-4 w-4 shrink-0 transition-transform"></i>
-      <span class="planner-only-view text-sm font-extrabold">⏱️ Plan Dnia</span>
-      <span class="planner-only-edit text-sm font-extrabold">⏱️ Edycja Planu Dnia</span>
-      <span id="planner-summary" class="planner-only-view text-xs font-bold text-teal-200"></span>
-      <button type="button" data-planner-act="edit" class="planner-only-view ml-auto rounded-md p-1 text-teal-200 hover:bg-teal-800 hover:text-white" title="Edytuj plan dnia"><i data-lucide="pencil" class="h-4 w-4"></i></button>
-      <!-- Belka edycji (wersja 1): rząd 1 = tytuł + "Zakończ" w rogu; rząd 2 = trzy równe pola: godzina startu, Dodaj, Kolejność/Gotowe -->
-      <button type="button" data-planner-act="done" class="planner-only-edit ml-auto flex h-8 items-center gap-1 rounded-lg bg-amber-400 px-3 text-xs font-extrabold text-slate-900 hover:bg-amber-300" title="Zakończ edycję"><i data-lucide="check" class="h-4 w-4"></i>Zakończ</button>
-      <div class="planner-only-edit mt-1 grid w-full basis-full grid-cols-3 gap-2">
-        <input id="planner-start" type="time" value="08:00" title="Godzina startu planu" aria-label="Godzina startu planu" class="h-9 w-full min-w-0 rounded-lg border-2 border-teal-400 bg-white px-2 text-sm font-bold text-slate-800">
-        <button type="button" data-planner-act="add" class="flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg bg-white text-xs font-extrabold text-teal-900 hover:bg-teal-50">+ Dodaj</button>
-        <button type="button" data-planner-act="reorder" id="planner-reorder-btn" class="flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg border border-teal-300 text-xs font-extrabold text-white hover:bg-teal-800">↕ Kolejność</button>
-      </div>
-    </summary>
-    <ul id="planner-list" class="space-y-1.5 border-t border-teal-100 bg-slate-50/60 p-3"></ul>
-  </details>
+  <!-- Plany dnia (jeden lub więcej, niezależne) - panele budowane w renderPlannersNow() -->
+  <!-- Zakładki kategorii widoku "Dzisiaj" (styl: Ustawienia -> Styl menu "Dzisiaj") -->
+  <nav id="today-tabs" class="today-tabs" aria-label="Kategorie widoku Dzisiaj">
+    <button type="button" class="tt" data-tab="now" aria-pressed="false"><span class="tt-num">0</span><i data-lucide="clock" class="tt-icon"></i><span class="tt-label"><span class="tt-long">Wydarzenia bieżące</span><span class="tt-short">Bieżące</span></span><span class="tt-count">0</span></button>
+    <button type="button" class="tt" data-tab="overdue" aria-pressed="false"><span class="tt-num">0</span><i data-lucide="circle-alert" class="tt-icon"></i><span class="tt-label"><span class="tt-long">Wydarzenia zaległe</span><span class="tt-short">Zaległe</span></span><span class="tt-count">0</span></button>
+    <button type="button" class="tt" data-tab="plan" aria-pressed="false"><span class="tt-num">0</span><i data-lucide="calendar-days" class="tt-icon"></i><span class="tt-label"><span class="tt-long">Plan</span><span class="tt-short">Plan dnia</span></span><span class="tt-count">0</span></button>
+    <button type="button" class="tt" data-tab="tasks" aria-pressed="false"><span class="tt-num">0</span><i data-lucide="list-checks" class="tt-icon"></i><span class="tt-label"><span class="tt-long">Zadania</span><span class="tt-short">Zadania</span></span><span class="tt-count">0</span></button>
+  </nav>
+  <p id="today-tab-empty" data-today-tab="now overdue" hidden class="mb-4 rounded-xl border border-dashed border-slate-300 bg-white p-6 text-center text-sm font-bold text-slate-500"></p>
+  <div id="planners" data-today-tab="plan"></div>
 
-  <div id="holiday-note" hidden class="mb-4 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sky-950"><b>Dzisiaj masz urlop!</b><p class="mt-1 text-sm">Zadania są zamrożone, a sekwencje nie przesuwają się.</p></div>
-  <details id="today-events-critical" hidden data-accordion-id="today-critical-events" data-accordion-default="open" class="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><summary id="today-events-critical-summary" class="cursor-pointer bg-slate-900 px-4 py-2.5 font-bold text-sm flex items-center justify-between text-white"></summary><div id="today-events-critical-list" class="space-y-2 border-t border-slate-200 p-3"></div></details>
-  <details id="backlog-panel" hidden data-accordion-id="today-backlog" data-accordion-default="open" class="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><summary id="backlog-summary" class="cursor-pointer bg-slate-900 px-4 py-2.5 font-bold text-sm flex items-center justify-between text-white"></summary><div id="backlog-list" class="space-y-2 border-t border-slate-200 p-3"></div></details>
-  <div id="summary" class="mb-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-2.5 text-white"></div>
-  <div id="today-list" class="space-y-3"></div>
-  <div id="empty-today" hidden class="py-14 text-center text-slate-500">Brak zadań. Dodaj grupę i kroki w Konfiguracji.</div>
-  <section id="upcoming-events" hidden class="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
+  <div id="holiday-note" data-today-tab="tasks" hidden class="mb-4 rounded-lg border border-sky-200 bg-sky-50 p-4 text-sky-950"><b>Dzisiaj masz urlop!</b><p class="mt-1 text-sm">Zadania są zamrożone, a sekwencje nie przesuwają się.</p></div>
+  <details id="today-events-critical" data-today-tab="overdue" hidden data-accordion-id="today-critical-events" data-accordion-default="open" class="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><summary id="today-events-critical-summary" class="cursor-pointer bg-slate-900 px-4 py-2.5 font-bold text-sm flex items-center justify-between text-white"></summary><div id="today-events-critical-list" class="space-y-2 border-t border-slate-200 p-3"></div></details>
+  <details id="backlog-panel" data-today-tab="tasks" hidden data-accordion-id="today-backlog" data-accordion-default="open" class="mb-4 overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm"><summary id="backlog-summary" class="cursor-pointer bg-slate-900 px-4 py-2.5 font-bold text-sm flex items-center justify-between text-white"></summary><div id="backlog-list" class="space-y-2 border-t border-slate-200 p-3"></div></details>
+  <div id="summary" data-today-tab="tasks" class="mb-4 flex items-center justify-between rounded-xl bg-slate-900 px-4 py-2.5 text-white"></div>
+  <div id="today-list" data-today-tab="tasks" class="space-y-3"></div>
+  <div id="empty-today" data-today-tab="tasks" hidden class="py-14 text-center text-slate-500">Brak zadań. Dodaj grupę i kroki w Konfiguracji.</div>
+  <section id="upcoming-events" data-today-tab="now" hidden class="mt-6 overflow-hidden rounded-lg border border-slate-200 bg-white shadow-sm">
     <div class="flex items-center justify-between rounded-xl bg-slate-900 px-4 py-2.5 text-white"><h2 class="font-extrabold">📅 Wydarzenia (kolejne 5 dni)</h2><span id="upcoming-events-summary" class="text-sm font-bold text-teal-300"></span></div>
     <div id="upcoming-events-list" class="space-y-2 p-3"></div>
   </section>
@@ -140,6 +199,9 @@ details summary::-webkit-details-marker{display:none}details summary{list-style:
     <div id="font-pills" class="mb-4 mt-2 flex flex-wrap gap-2"></div>
     <div class="text-sm font-bold text-slate-700">Wielkość tekstu</div>
     <div id="scale-pills" class="mt-2 flex flex-wrap gap-2"></div>
+    <div class="mt-4 text-sm font-bold text-slate-700">Styl menu „Dzisiaj”</div>
+    <p class="mt-0.5 text-xs text-slate-500">Cztery kategorie na górze; pokazuje się tylko wybrana. „Klasyczny” wyświetla wszystko na jednej liście.</p>
+    <div id="today-style-pills" class="mt-2 flex flex-wrap gap-2"></div>
   </div>
   <div class="mb-5 rounded-lg border border-slate-200 bg-white p-4 shadow-sm"><h2 class="font-extrabold">Horyzont planowania</h2><p class="mb-4 mt-1 text-sm text-slate-500">Data startu systemu i liczba lat widocznych w Harmonogramie.</p><div class="grid grid-cols-1 gap-3"><label class="text-sm font-bold">Początek<input id="schedule-start-date" type="date" class="mt-1 w-full rounded-md border-slate-300"></label><label class="text-sm font-bold">Horyzont w przód<select id="schedule-horizon-years" class="mt-1 w-full"><option value="1">1 rok</option><option value="2">2 lata</option><option value="3">3 lata</option><option value="5">5 lat</option></select></label></div><button id="save-horizon-btn" class="mt-4 w-full rounded-md bg-teal-700 py-3 font-bold text-white">Zapisz ustawienia horyzontu</button></div>
   <div class="flex items-center justify-between p-3 bg-white rounded-xl border border-slate-200 mt-3">
@@ -154,26 +216,26 @@ details summary::-webkit-details-marker{display:none}details summary{list-style:
   </div>
   <div class="mb-5 rounded-lg border border-slate-200 bg-white p-4 shadow-sm"><h2 class="font-extrabold">Okresy urlopowe</h2><p class="mb-4 mt-1 text-sm text-slate-500">W tych dniach nie ma zadań i kolejki są zamrożone.</p><form id="holiday-form" class="grid grid-cols-2 gap-3"><label class="text-sm font-bold">Od<input id="holiday-start" required type="date" class="mt-1 w-full rounded-md border-slate-300"></label><label class="text-sm font-bold">Do<input id="holiday-end" required type="date" class="mt-1 w-full rounded-md border-slate-300"></label><button class="col-span-2 rounded-md bg-sky-700 py-3 font-bold text-white">Dodaj okres urlopu</button></form><div id="holidays" class="mt-4 space-y-2"></div></div>
   <div class="rounded-lg border border-slate-200 bg-white p-4 shadow-sm"><h2 class="font-extrabold">Kopia zapasowa</h2><p class="mb-4 mt-1 text-sm text-slate-500">Grupy, kroki, odznaczenia, urlopy i ustawienia.</p><button id="export" class="mb-3 flex w-full items-center justify-center gap-2 rounded-md bg-slate-900 py-3 font-bold text-white"><i data-lucide="download"></i>Eksportuj do JSON</button><label class="flex cursor-pointer items-center justify-center gap-2 rounded-md border-2 border-dashed border-teal-600 py-3 font-bold text-teal-800"><i data-lucide="upload"></i>Importuj z JSON<input id="importFileInput" hidden type="file" accept=".json,application/json"></label><button id="clean-import-btn" class="mt-3 flex w-full items-center justify-center gap-2 rounded-md border-2 border-rose-300 bg-white py-3 font-bold text-rose-700 hover:bg-rose-50"><i data-lucide="rotate-ccw"></i>Resetuj i wczytaj kopię (JSON)</button><input type="file" id="clean-import-file" accept=".json" class="hidden"><p class="mt-2 text-xs text-slate-500">Czyści bieżącą bazę danych i wgrywa dokładnie stan z wybranego pliku kopii zapasowej</p></div>
-  <p class="mt-6 text-center text-xs font-medium text-slate-400">Rotask · wersja 1.21</p>
+  <p class="mt-6 text-center text-xs font-medium text-slate-400">Rotask · wersja 1.26</p>
 </section>
 </main>
 
-<nav class="fixed bottom-0 left-0 right-0 border-t border-slate-200 bg-white z-40">
+<nav id="bottom-nav" class="fixed bottom-0 left-0 right-0 border-t border-slate-200 bg-white z-40">
   <div class="mx-auto flex max-w-3xl justify-around">
     <button type="button" data-view="today" class="nav active flex flex-col items-center p-3 text-xs font-bold text-teal-700">
       <i data-lucide="sun" class="h-5 w-5 mb-1"></i>
       <span>Dzisiaj</span>
     </button>
     <button type="button" data-view="schedule" class="nav flex flex-col items-center p-3 text-xs font-bold text-slate-500 hover:text-slate-700">
-      <i data-lucide="table-properties" class="h-5 w-5 mb-1"></i>
+      <i data-lucide="calendar-range" class="h-5 w-5 mb-1"></i>
       <span>Harmonogram</span>
     </button>
     <button type="button" data-view="groups" class="nav flex flex-col items-center p-3 text-xs font-bold text-slate-500 hover:text-slate-700">
-      <i data-lucide="layers-3" class="h-5 w-5 mb-1"></i>
+      <i data-lucide="square-pen" class="h-5 w-5 mb-1"></i>
       <span>Edycja</span>
     </button>
     <button type="button" data-view="settings" class="nav flex flex-col items-center p-3 text-xs font-bold text-slate-500 hover:text-slate-700">
-      <i data-lucide="settings-2" class="h-5 w-5 mb-1"></i>
+      <i data-lucide="settings" class="h-5 w-5 mb-1"></i>
       <span>Ustawienia</span>
     </button>
   </div>
@@ -266,7 +328,7 @@ details summary::-webkit-details-marker{display:none}details summary{list-style:
 <dialog id="planner-add-modal" class="w-full max-w-md rounded-2xl p-0 shadow-2xl">
   <form id="planner-add-form" class="flex max-h-[85vh] flex-col">
     <div class="flex items-center justify-between border-b border-slate-200 px-5 py-4">
-      <h2 class="text-lg font-extrabold text-slate-900">Dodaj punkty do planera</h2>
+      <h2 id="planner-add-title" class="text-lg font-extrabold text-slate-900">Dodaj punkty do planera</h2>
       <button type="button" data-close="planner-add-modal" class="rounded-lg p-1 text-slate-400 hover:text-slate-700">✕</button>
     </div>
     <div id="planner-add-list" class="min-h-0 flex-1 overflow-y-auto px-5 pb-3"></div>
@@ -893,10 +955,16 @@ function taskNumberTogglePick(picks, taskId) {
   } else picks.set(taskId, picks.size + 1);
 }
 
-/* Planer Dnia: szablon i dni w store 'settings' (key: planner_template, planner_YYYY-MM-DD) */
+/* Planer Dnia: wiele niezależnych planów, każdy z własnym szablonem, godziną startu, punktami i stanem zwinięcia.
+   Lista planów: settings 'planner_plans' ({ plans: [{ id, name }] }). Plan główny ('main') zachowuje dotychczasowe klucze
+   (planner_template, planner_YYYY-MM-DD, planner_panel_open), więc istniejące dane działają bez migracji.
+   Kolejne plany: planner_template_<id>, planner_<id>_YYYY-MM-DD, planner_panel_open_<id>. */
 const PLANNER_TEMPLATE_KEY = 'planner_template', PLANNER_DEFAULT_START = '08:00', PLANNER_STEP = 5, PLANNER_EDIT_STEP = 15, PLANNER_MAX = 720;
+const PLANNER_MAIN = 'main', PLANNER_PLANS_KEY = 'planner_plans', PLANNER_OPEN_KEY = 'planner_panel_open', PLANNER_MAIN_NAME = 'Plan Dnia';
 const plannerClone = value => JSON.parse(JSON.stringify(value));
-const plannerDayKey = date => `planner_${date}`;
+const plannerTemplateKey = planId => planId === PLANNER_MAIN ? PLANNER_TEMPLATE_KEY : `${PLANNER_TEMPLATE_KEY}_${planId}`;
+const plannerDayKey = (planId, date) => planId === PLANNER_MAIN ? `planner_${date}` : `planner_${planId}_${date}`;
+const plannerOpenKey = planId => planId === PLANNER_MAIN ? PLANNER_OPEN_KEY : `${PLANNER_OPEN_KEY}_${planId}`;
 const plannerToMinutes = time => { const [h, m] = String(time || PLANNER_DEFAULT_START).split(':').map(Number); return (h || 0) * 60 + (m || 0); };
 const plannerFormatTime = minutes => { const x = ((Math.round(minutes) % 1440) + 1440) % 1440; return `${String(Math.floor(x / 60)).padStart(2, '0')}:${String(x % 60).padStart(2, '0')}`; };
 // koniec punktu N jest początkiem punktu N+1
@@ -908,23 +976,36 @@ const plannerStepMinutes = (minutes, direction) => {
   const next = direction > 0 ? (Math.floor(current / PLANNER_EDIT_STEP) + 1) * PLANNER_EDIT_STEP : Math.max(PLANNER_EDIT_STEP, (Math.ceil(current / PLANNER_EDIT_STEP) - 1) * PLANNER_EDIT_STEP);
   return Math.min(PLANNER_MAX, next);
 };
-let isPlannerEditing = false, plannerPick = new Map(), plannerChain = Promise.resolve();
-const PLANNER_OPEN_KEY = 'planner_panel_open';
+let plannerChain = Promise.resolve(), plannerAddTarget = PLANNER_MAIN;
+// Stan interfejsu osobno dla każdego planu: tryb edycji i nadane numery kolejności.
+const plannerUi = new Map();
+const plannerUiState = planId => { if (!plannerUi.has(planId)) plannerUi.set(planId, { editing: false, pick: new Map() }); return plannerUi.get(planId); };
+// Ostatni znany stan rozwinięcia każdego planu - zapis tylko przy realnej zmianie (start aplikacji nie nadpisuje wyboru).
+const plannerOpenKnown = new Map();
 const plannerSourceMap = new Map(), plannerDayInit = new Map();
 
-const loadPlannerTemplate = async () => {
-  const tpl = await getOne('settings', PLANNER_TEMPLATE_KEY);
-  return tpl ? plannerClone(tpl) : { key: PLANNER_TEMPLATE_KEY, startTime: PLANNER_DEFAULT_START, items: [] };
+const loadPlannerPlans = async () => {
+  const rec = await getOne('settings', PLANNER_PLANS_KEY);
+  const stored = Array.isArray(rec?.plans) ? rec.plans.filter(plan => plan && plan.id) : [];
+  const main = stored.find(plan => plan.id === PLANNER_MAIN);
+  return [{ id: PLANNER_MAIN, name: main?.name || PLANNER_MAIN_NAME }, ...stored.filter(plan => plan.id !== PLANNER_MAIN)];
+};
+const savePlannerPlans = plans => save('settings', { key: PLANNER_PLANS_KEY, plans: plans.map(({ id, name }) => ({ id, name })) });
+
+const loadPlannerTemplate = async planId => {
+  const key = plannerTemplateKey(planId);
+  const tpl = await getOne('settings', key);
+  return tpl ? plannerClone(tpl) : { key, startTime: PLANNER_DEFAULT_START, items: [] };
 };
 
-// dzień tworzony z szablonu raz; równoległe wywołania współdzielą jedną inicjalizację
-const loadPlannerDay = (date = today()) => {
-  const key = plannerDayKey(date);
+// dzień tworzony z szablonu planu raz; równoległe wywołania współdzielą jedną inicjalizację
+const loadPlannerDay = (planId = PLANNER_MAIN, date = today()) => {
+  const key = plannerDayKey(planId, date);
   if (!plannerDayInit.has(key)) {
     plannerDayInit.set(key, (async () => {
       const existing = await getOne('settings', key);
       if (existing) return plannerClone(existing);
-      const tpl = await loadPlannerTemplate();
+      const tpl = await loadPlannerTemplate(planId);
       const day = { key, startTime: tpl.startTime || PLANNER_DEFAULT_START, items: (tpl.items || []).map(item => ({ id: uid(), tid: item.id, name: item.name, minutes: item.minutes, src: item.src || null, done: false })) };
       await save('settings', day);
       return plannerClone(day);
@@ -933,9 +1014,9 @@ const loadPlannerDay = (date = today()) => {
   return plannerDayInit.get(key).then(plannerClone);
 };
 
-// szablon = punkty oznaczone jako codzienne w zapisanym dniu
-const persistPlannerDay = async day => {
-  const template = { key: PLANNER_TEMPLATE_KEY, startTime: day.startTime, items: day.items.filter(item => item.tid).map(item => ({ id: item.tid, name: item.name, minutes: item.minutes, src: item.src || null })) };
+// szablon planu = punkty oznaczone jako codzienne w zapisanym dniu tego planu
+const persistPlannerDay = async (planId, day) => {
+  const template = { key: plannerTemplateKey(planId), startTime: day.startTime, items: day.items.filter(item => item.tid).map(item => ({ id: item.tid, name: item.name, minutes: item.minutes, src: item.src || null })) };
   await save('settings', template);
   await save('settings', plannerClone(day));
 };
@@ -945,10 +1026,10 @@ const queuePlanner = task => {
   return plannerChain;
 };
 
-const updatePlannerDay = mutate => queuePlanner(async () => {
-  const day = await loadPlannerDay();
-  if (mutate(day) !== false) await persistPlannerDay(day);
-  await renderPlannerNow();
+const updatePlannerDay = (planId, mutate) => queuePlanner(async () => {
+  const day = await loadPlannerDay(planId);
+  if (mutate(day) !== false) await persistPlannerDay(planId, day);
+  await renderPlannerNow(planId);
 });
 
 const plannerPill = win => `<span class="shrink-0 whitespace-nowrap rounded border border-teal-200 bg-teal-50 px-2 py-0.5 font-mono text-xs font-bold text-teal-800">${plannerFormatTime(win.start)} - ${plannerFormatTime(win.end)}</span>`;
@@ -968,15 +1049,15 @@ const plannerViewCard = (item, win) => `<li class="flex items-center gap-2.5 rou
 
 // Podgląd kolejności: ponumerowane punkty wg numeru, potem reszta w dotychczasowej kolejności.
 // Godziny przeliczają się na żywo od godziny startu - tak samo, jak ułożą się po "Zastosuj".
-const plannerPreviewOrder = items => {
-  const rank = id => plannerPick.get(id) ?? Number.MAX_SAFE_INTEGER;
+const plannerPreviewOrder = (items, pick) => {
+  const rank = id => pick.get(id) ?? Number.MAX_SAFE_INTEGER;
   return [...items].sort((a, b) => rank(a.id) - rank(b.id));
 };
 
-// Jedna karta edycji (wersja A): kółko z numerem (tap = nadaj/zdejmij numer), godziny, nazwa
+// Jedna karta edycji: kółko z numerem (tap = nadaj/zdejmij numer), godziny, nazwa
 // oraz zawsze widoczny pasek: minuty co 15, Codziennie, kosz. Nie ma osobnego trybu numerowania.
-const plannerEditCard = (item, win) => {
-  const number = plannerPick.get(item.id);
+const plannerEditCard = (item, win, pick) => {
+  const number = pick.get(item.id);
   return `<li class="rounded-xl border-2 px-3 py-2 shadow-sm ${number ? 'border-teal-600 bg-teal-50' : 'border-slate-200 bg-white hover:border-teal-400'}">
   <div class="flex items-center gap-2.5">
     <button type="button" data-planner-act="pick" data-planner-id="${item.id}" title="${number ? 'Zdejmij numer' : 'Nadaj kolejny numer'}" class="flex h-8 w-8 shrink-0 items-center justify-center rounded-full text-xs font-extrabold ${number ? 'bg-teal-700 text-white' : 'border-2 border-dashed border-teal-300 bg-slate-50 text-slate-400 hover:border-teal-500'}">${number ?? '–'}</button>
@@ -992,87 +1073,185 @@ const plannerEditCard = (item, win) => {
       <span class="w-16 text-center text-xs font-bold text-slate-700">${Number(item.minutes)} min</span>
       <button type="button" data-planner-act="plus" data-planner-id="${item.id}" class="h-7 w-7 rounded-md font-extrabold text-slate-600 hover:bg-slate-100" title="Wydłuż o 15 min">+</button>
     </div>
-    <button type="button" data-planner-act="daily" data-planner-id="${item.id}" aria-pressed="${!!item.tid}" class="inline-flex h-8 items-center gap-1 rounded-md border px-2 text-[11px] font-extrabold ${item.tid ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-300 bg-white text-slate-500 hover:bg-slate-50'}" title="Trafia automatycznie do planera każdego dnia"><i data-lucide="repeat" class="h-3.5 w-3.5"></i>Codziennie</button>
+    <button type="button" data-planner-act="daily" data-planner-id="${item.id}" aria-pressed="${!!item.tid}" class="inline-flex h-8 items-center gap-1 rounded-md border px-2 text-[11px] font-extrabold ${item.tid ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-300 bg-white text-slate-500 hover:bg-slate-50'}" title="Trafia automatycznie do tego planu każdego dnia"><i data-lucide="repeat" class="h-3.5 w-3.5"></i>Codziennie</button>
     <button type="button" data-planner-act="remove" data-planner-id="${item.id}" class="ml-auto rounded-md p-1.5 text-rose-500 hover:bg-rose-50 hover:text-rose-700" title="Usuń punkt"><i data-lucide="trash-2" class="h-4 w-4"></i></button>
   </div>
 </li>`;
 };
 
-async function renderPlannerNow() {
-  const panel = $('#daily-planner-panel');
+// Wiersz ustawień planu (tylko w edycji): nazwa planu i - dla planów dodatkowych - usunięcie całego planu.
+const plannerSettingsRow = plan => `<li class="flex flex-wrap items-center gap-2 rounded-xl border border-dashed border-slate-300 bg-white px-3 py-2">
+  <label class="flex min-w-0 flex-1 items-center gap-2 text-xs font-bold text-slate-500">Nazwa planu
+    <input class="planner-name min-w-0 flex-1 rounded-md border border-slate-300 bg-white px-2 py-1 text-sm font-bold text-slate-800" maxlength="40" value="${html(plan.name)}">
+  </label>
+  ${plan.id === PLANNER_MAIN ? '' : '<button type="button" data-planner-act="delete-plan" class="inline-flex h-8 items-center gap-1 rounded-md border border-rose-200 px-2 text-[11px] font-extrabold text-rose-600 hover:bg-rose-50" title="Usuń cały plan dnia"><i data-lucide="trash-2" class="h-3.5 w-3.5"></i>Usuń plan</button>'}
+</li>`;
+
+// Szkielet panelu jednego planu. Nazwy klas zamiast id - na stronie może być wiele planów.
+const plannerPanelHtml = (plan, open) => `<details class="planner-panel planner-acc mb-5 overflow-hidden rounded-xl border border-teal-900 bg-white shadow-sm" data-plan="${html(plan.id)}" data-mode="${plannerUiState(plan.id).editing ? 'edit' : 'view'}" ${open ? 'open' : ''}>
+  <summary class="flex cursor-pointer select-none flex-wrap items-center gap-2 bg-teal-900 px-3 py-2 text-white">
+    <i data-lucide="chevron-right" class="planner-chevron h-4 w-4 shrink-0 transition-transform"></i>
+    <span class="planner-title planner-only-view min-w-0 truncate text-sm font-extrabold">⏱️ ${html(plan.name)}</span>
+    <span class="planner-title-edit planner-only-edit min-w-0 truncate text-sm font-extrabold">⏱️ Edycja: ${html(plan.name)}</span>
+    <span class="planner-summary planner-only-view text-xs font-bold text-teal-200"></span>
+    <button type="button" data-planner-act="edit" class="planner-only-view ml-auto rounded-md p-1 text-teal-200 hover:bg-teal-800 hover:text-white" title="Edytuj plan dnia"><i data-lucide="pencil" class="h-4 w-4"></i></button>
+    <button type="button" data-planner-act="done" class="planner-only-edit ml-auto flex h-8 items-center gap-1 rounded-lg bg-amber-400 px-3 text-xs font-extrabold text-slate-900 hover:bg-amber-300" title="Zakończ edycję"><i data-lucide="check" class="h-4 w-4"></i>Zakończ</button>
+    <div class="planner-only-edit mt-1 grid w-full basis-full grid-cols-3 gap-2">
+      <input type="time" value="08:00" title="Godzina startu planu" aria-label="Godzina startu planu" class="planner-start h-9 w-full min-w-0 rounded-lg border-2 border-teal-400 bg-white px-2 text-sm font-bold text-slate-800">
+      <button type="button" data-planner-act="add" class="flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg bg-white text-xs font-extrabold text-teal-900 hover:bg-teal-50">+ Dodaj</button>
+      <button type="button" data-planner-act="reorder" class="planner-reorder-btn flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg border border-teal-300 text-xs font-extrabold text-white hover:bg-teal-800">↕ Kolejność</button>
+    </div>
+  </summary>
+  <ul class="planner-list space-y-1.5 border-t border-teal-100 bg-slate-50/60 p-3"></ul>
+</details>`;
+
+const plannerPanelEl = planId => $$('#planners .planner-panel').find(panel => panel.dataset.plan === planId);
+
+async function renderPlannerNow(planId) {
+  const panel = plannerPanelEl(planId);
   if (!panel) return;
-  const day = await loadPlannerDay();
+  const ui = plannerUiState(planId);
+  const [day, plans] = await Promise.all([loadPlannerDay(planId), loadPlannerPlans()]);
+  const plan = plans.find(p => p.id === planId) || { id: planId, name: PLANNER_MAIN_NAME };
   const windows = plannerWindows(day.startTime, day.items);
   const total = day.items.reduce((sum, item) => sum + (Number(item.minutes) || 0), 0);
-  panel.dataset.mode = isPlannerEditing ? 'edit' : 'view';
-  $('#planner-start').value = day.startTime;
-  $('#planner-summary').textContent = `Łącznie: ${plannerDuration(total)} · Koniec: ${plannerFormatTime(plannerToMinutes(day.startTime) + total)}`;
-  const reorderBtn = $('#planner-reorder-btn');
+  panel.dataset.mode = ui.editing ? 'edit' : 'view';
+  const startInput = panel.querySelector('.planner-start');
+  if (document.activeElement !== startInput) startInput.value = day.startTime;
+  panel.querySelector('.planner-summary').textContent = `Łącznie: ${plannerDuration(total)} · Koniec: ${plannerFormatTime(plannerToMinutes(day.startTime) + total)}`;
   // Numery punktów usuniętych w międzyczasie znikają, a pozostałe numery zamykają lukę (1, 2, 3...).
   const ids = new Set(day.items.map(item => item.id));
-  if ([...plannerPick.keys()].some(id => !ids.has(id))) {
-    plannerPick = new Map([...plannerPick.entries()].filter(([id]) => ids.has(id)).sort((a, b) => a[1] - b[1]).map(([id], i) => [id, i + 1]));
+  if ([...ui.pick.keys()].some(id => !ids.has(id))) {
+    ui.pick = new Map([...ui.pick.entries()].filter(([id]) => ids.has(id)).sort((a, b) => a[1] - b[1]).map(([id], i) => [id, i + 1]));
   }
   // Trzeci przycisk belki: bez numerów = podpowiedź "↕ Kolejność"; z numerami = "✓ Zastosuj (n)".
-  const pickCount = plannerPick.size;
+  const pickCount = ui.pick.size, reorderBtn = panel.querySelector('.planner-reorder-btn');
   reorderBtn.textContent = pickCount ? `✓ Zastosuj (${pickCount})` : '↕ Kolejność';
   reorderBtn.title = pickCount ? 'Ustaw punkty w nowej kolejności' : 'Tapnij kółko przy punkcie, aby nadać mu numer';
-  reorderBtn.className = `flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg border text-xs font-extrabold ${pickCount ? 'border-amber-400 bg-amber-400 text-slate-900' : 'border-teal-300 text-white hover:bg-teal-800'}`;
+  reorderBtn.className = `planner-reorder-btn flex h-9 w-full items-center justify-center whitespace-nowrap rounded-lg border text-xs font-extrabold ${pickCount ? 'border-amber-400 bg-amber-400 text-slate-900' : 'border-teal-300 text-white hover:bg-teal-800'}`;
   // Lista stoi w miejscu (łatwo klikać), a godziny liczone są wg podglądu nowej kolejności.
   const previewWindows = new Map();
-  const order = plannerPreviewOrder(day.items);
+  const order = plannerPreviewOrder(day.items, ui.pick);
   plannerWindows(day.startTime, order).forEach((win, i) => previewWindows.set(order[i].id, win));
-  const cardFor = (item, index) => isPlannerEditing ? plannerEditCard(item, previewWindows.get(item.id)) : plannerViewCard(item, windows[index]);
-  $('#planner-list').innerHTML = day.items.length
-    ? day.items.map(cardFor).join('')
-    : `<li class="rounded-lg border border-dashed border-slate-300 p-4 text-center text-sm font-bold text-slate-500">${isPlannerEditing ? 'Brak punktów. Kliknij „+ Dodaj punkt”.' : 'Brak punktów na dziś.'}</li>`;
+  const cardFor = (item, index) => ui.editing ? plannerEditCard(item, previewWindows.get(item.id), ui.pick) : plannerViewCard(item, windows[index]);
+  const empty = `<li class="rounded-lg border border-dashed border-slate-300 p-4 text-center text-sm font-bold text-slate-500">${ui.editing ? 'Brak punktów. Kliknij „+ Dodaj”.' : 'Brak punktów na dziś.'}</li>`;
+  panel.querySelector('.planner-list').innerHTML = (ui.editing ? plannerSettingsRow(plan) : '') + (day.items.length ? day.items.map(cardFor).join('') : empty);
+  plannerOpenCounts.set(planId, day.items.filter(item => !item.done).length);
+  updateTodayTabs({ plan: [...plannerOpenCounts.values()].reduce((sum, n) => sum + n, 0) });
   if (window.lucide) lucide.createIcons({ root: panel });
 }
-const renderPlanner = () => queuePlanner(renderPlannerNow);
+const renderPlanner = planId => queuePlanner(() => renderPlannerNow(planId));
+
+// Buduje panele wszystkich planów. Szkielety przebudowujemy tylko po zmianie listy planów (dodanie, usunięcie, nazwa),
+// w pozostałych przypadkach odświeżamy jedynie treść - bez utraty fokusu i przewinięcia.
+async function renderPlannersNow() {
+  const host = $('#planners');
+  if (!host) return;
+  const plans = await loadPlannerPlans();
+  const signature = plans.map(plan => `${plan.id}:${plan.name}`).join('|');
+  if (host.dataset.sig !== signature) {
+    const opens = await Promise.all(plans.map(plan => getOne('settings', plannerOpenKey(plan.id)).catch(() => null)));
+    plans.forEach((plan, i) => plannerOpenKnown.set(plan.id, typeof opens[i]?.val === 'boolean' ? opens[i].val : true));
+    host.innerHTML = plans.map(plan => plannerPanelHtml(plan, plannerOpenKnown.get(plan.id))).join('')
+      + '<button type="button" data-planner-new class="mb-5 flex w-full items-center justify-center gap-1.5 rounded-xl border-2 border-dashed border-teal-300 bg-white py-2 text-xs font-extrabold text-teal-800 hover:border-teal-500 hover:bg-teal-50">+ Dodaj kolejny plan dnia</button>';
+    host.dataset.sig = signature;
+  }
+  for (const plan of plans) await renderPlannerNow(plan.id);
+}
+const renderPlanners = () => queuePlanner(renderPlannersNow);
 
 // Ustawia punkty wg nadanych numerów (ponumerowane najpierw, reszta w dotychczasowej kolejności) i czyści numery.
-function plannerApplyPicks() {
-  const picks = plannerPick;
-  plannerPick = new Map();
-  return updatePlannerDay(day => {
+function plannerApplyPicks(planId) {
+  const ui = plannerUiState(planId), picks = ui.pick;
+  ui.pick = new Map();
+  return updatePlannerDay(planId, day => {
     if (!picks.size) return false;
     const rank = id => picks.get(id) ?? Number.MAX_SAFE_INTEGER;
     day.items = [...day.items].sort((a, b) => rank(a.id) - rank(b.id));
   });
 }
 
-function plannerSetEditing(editing) {
-  isPlannerEditing = editing;
-  if (editing) { $('#daily-planner-panel').open = true; return renderPlanner(); }
+function plannerSetEditing(planId, editing) {
+  plannerUiState(planId).editing = editing;
+  if (editing) { const panel = plannerPanelEl(planId); if (panel) panel.open = true; return renderPlanner(planId); }
   // "Zakończ" z nadanymi numerami nie gubi ich - stosuje nową kolejność.
-  return plannerApplyPicks();
+  return plannerApplyPicks(planId);
 }
 
-function plannerTogglePick(id) {
-  const removed = plannerPick.get(id);
+function plannerTogglePick(planId, id) {
+  const pick = plannerUiState(planId).pick, removed = pick.get(id);
   if (removed) {
-    plannerPick.delete(id);
-    plannerPick.forEach((value, key) => { if (value > removed) plannerPick.set(key, value - 1); });
-  } else plannerPick.set(id, plannerPick.size + 1);
+    pick.delete(id);
+    pick.forEach((value, key) => { if (value > removed) pick.set(key, value - 1); });
+  } else pick.set(id, pick.size + 1);
 }
 
-function plannerToggleReorder() {
-  if (!plannerPick.size) { say('Tapnij kółko przy punkcie, aby nadać mu numer'); return; }
-  return plannerApplyPicks();
+function plannerToggleReorder(planId) {
+  if (!plannerUiState(planId).pick.size) { say('Tapnij kółko przy punkcie, aby nadać mu numer'); return; }
+  return plannerApplyPicks(planId);
 }
 
-// zadania z widoku Dzisiaj (zaległe, potem dzisiejsze); z każdej grupy pierwsze 5 pozycji jak w renderTodayV2
+// Nowy plan: od razu otwarty w edycji z polem nazwy (bez okienek prompt - te bywają blokowane w aplikacjach-opakowaniach).
+async function plannerCreate() {
+  const plans = await loadPlannerPlans();
+  const plan = { id: uid(), name: `Plan dnia ${plans.length + 1}` };
+  await savePlannerPlans([...plans, plan]);
+  plannerUiState(plan.id).editing = true;
+  await save('settings', { key: plannerOpenKey(plan.id), val: true });
+  await renderPlanners();
+  const input = plannerPanelEl(plan.id)?.querySelector('.planner-name');
+  if (input) { input.scrollIntoView({ behavior: 'smooth', block: 'center' }); input.select(); }
+  say('Dodano nowy plan dnia - nadaj mu nazwę');
+}
+
+async function plannerRename(planId, name) {
+  const clean = String(name || '').trim().slice(0, 40);
+  const plans = await loadPlannerPlans();
+  const plan = plans.find(p => p.id === planId);
+  if (!plan || !clean || clean === plan.name) return renderPlanner(planId);
+  plan.name = clean;
+  await savePlannerPlans(plans);
+  return renderPlanners();
+}
+
+async function plannerDelete(planId) {
+  if (planId === PLANNER_MAIN || !confirm('Usunąć ten plan dnia razem z jego punktami?')) return;
+  await savePlannerPlans((await loadPlannerPlans()).filter(plan => plan.id !== planId));
+  const records = [...((await all('settings')) || [])];
+  for (const record of records) {
+    const key = String(record.key);
+    if (key === plannerTemplateKey(planId) || key === plannerOpenKey(planId) || key.startsWith(`planner_${planId}_`)) await remove('settings', record.key);
+  }
+  plannerUi.delete(planId);
+  plannerOpenKnown.delete(planId);
+  plannerOpenCounts.delete(planId);
+  await renderPlanners();
+  say('Usunięto plan dnia');
+}
+
+// Źródła zadań do okna "Dodaj": WSZYSTKIE niewykonane zaległe i dzisiejsze zadania każdej grupy.
+// (Wcześniej lista była obcinana do 5 pozycji na grupę PRZED odrzuceniem pozycji już dodanych do planu,
+// więc np. z grupy z 10 zadaniami widać było tylko 2.)
 async function plannerTaskSources() {
   const [groupsRaw, holidays, config, completions] = await Promise.all([all('groups'), all('vacations'), settings(), all('completions')]);
   const groups = (groupsRaw || []).map(normalized), current = today(), holidaySet = new Set(), workdayMap = new Map();
   (holidays || []).forEach(h => { for (let c = h.start; c <= h.end; c = addDays(c, 1)) holidaySet.add(c); });
   let workCount = 0;
   for (let c = config.start; c <= current; c = addDays(c, 1)) { if (!holidaySet.has(c)) workdayMap.set(c, workCount++); }
-  // Zadania zachowują własną wyliczoną datę (bez nadpisywania na "dziś"); filtr due_date <= dziś jest już speniony przez zapytanie o datę bieżącą.
+  const compMap = new Map((completions || []).map(c => [c.id, c.done]));
+  // Zadania zachowują własną wyliczoną datę (bez nadpisywania na "dziś").
   const todayItems = fastNestedPlan(current, groups, holidaySet, workdayMap, config, completions || []).filter(item => isDueToday(item, current));
   const overdueItems = mergePausedPool(getOverdueTasks(groups, holidays || [], config, completions || []), groups, completions || [], current);
+  const seen = new Set();
+  const open = [...overdueItems, ...todayItems].filter(item => {
+    if (item.completed || isTaskCompleted(compMap, item.date, item.group.id, item.task.id)) return false;
+    const key = `${item.group.id}|${item.subgroup.id}|${item.task.id}|${item.date}`;
+    if (seen.has(key)) return false;
+    seen.add(key);
+    return true;
+  });
   return groups
-    .map(group => ({ group, items: [...overdueItems, ...todayItems].filter(item => item.group.id === group.id).slice(0, 5) }))
+    .map(group => ({ group, items: open.filter(item => item.group.id === group.id) }))
     .filter(entry => entry.items.length);
 }
 
@@ -1085,8 +1264,8 @@ async function plannerEventSources() {
     let cur = ev.baseDate, guard = 0;
     while (cur && cur <= now && guard < 3650) {
       if (ev.endDate && cur > ev.endDate) break;
-      if (cur === now) todayEvents.push({ ev, date: cur });
-      else if (!comp.has(cur)) overdueEvents.push({ ev, date: cur });
+      // Odhaczone wystąpienia (także dzisiejsze) nie trafiają do okna "Dodaj".
+      if (!comp.has(cur)) (cur === now ? todayEvents : overdueEvents).push({ ev, date: cur });
       if (!isMultiDayOnce && ev.repeat !== 'repeat') break;
       cur = nextEventDate(ev, cur, isMultiDayOnce);
       guard++;
@@ -1112,13 +1291,14 @@ const plannerPickRow = (key, name, meta, src) => {
   </label>`;
 };
 
-const plannerSection = (title, rows, dot) => rows.length ? `<section>
-  <div class="mb-1.5 mt-3 flex items-center justify-between rounded-md border-l-4 border-teal-600 bg-slate-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-800">
-    <span class="flex min-w-0 items-center gap-2">${dot ? `<span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:${html(dot)}"></span>` : ''}<span class="truncate">${html(title)}</span></span>
+// Sekcja okna "Dodaj" (grupa / wydarzenia) jako rozwijana lista - przy wielu zadaniach można zwinąć niepotrzebne grupy.
+const plannerSection = (title, rows, dot) => rows.length ? `<details open class="planner-add-section">
+  <summary class="mb-1.5 mt-3 flex cursor-pointer select-none items-center justify-between rounded-md border-l-4 border-teal-600 bg-slate-100 px-3 py-1.5 text-xs font-extrabold uppercase tracking-wider text-slate-800">
+    <span class="flex min-w-0 items-center gap-2"><i data-lucide="chevron-right" class="planner-add-chevron h-3.5 w-3.5 shrink-0 transition-transform"></i>${dot ? `<span class="h-2.5 w-2.5 shrink-0 rounded-full" style="background:${html(dot)}"></span>` : ''}<span class="truncate">${html(title)}</span></span>
     <span class="shrink-0 text-[10px] text-slate-500">${rows.length}</span>
-  </div>
+  </summary>
   <div class="space-y-1.5">${rows.join('')}</div>
-</section>` : '';
+</details>` : '';
 
 function plannerUpdateAddCount() {
   const count = $$('#planner-add-list input:checked').length + ($('#planner-add-name').value.trim() ? 1 : 0);
@@ -1126,8 +1306,12 @@ function plannerUpdateAddCount() {
   $('#planner-add-submit').textContent = `Dodaj wybrane (${count})`;
 }
 
-async function openPlannerAdd() {
-  const [sources, events, day] = await Promise.all([plannerTaskSources(), plannerEventSources(), loadPlannerDay()]);
+async function openPlannerAdd(planId) {
+  plannerAddTarget = planId;
+  const [sources, events, day, plans] = await Promise.all([plannerTaskSources(), plannerEventSources(), loadPlannerDay(planId), loadPlannerPlans()]);
+  const plan = plans.find(p => p.id === planId);
+  $('#planner-add-title').textContent = `Dodaj punkty: ${plan?.name || PLANNER_MAIN_NAME}`;
+  // Pozycje już obecne w TYM planie są pomijane; inne plany działają niezależnie.
   const current = today(), taken = new Set(day.items.map(item => plannerRefFromKey(item.src?.key)).filter(Boolean));
   const isFree = key => !taken.has(plannerRefFromKey(key));
   plannerSourceMap.clear();
@@ -1150,6 +1334,7 @@ async function openPlannerAdd() {
     ...sources.map(entry => plannerSection(entry.group.name, entry.items.map(taskRow).filter(Boolean), entry.group.color || '#0f766e')),
   ].join('');
   $('#planner-add-list').innerHTML = sections || '<p class="py-8 text-center text-sm font-bold text-slate-500">Brak nowych pozycji na dziś.</p>';
+  if (window.lucide) lucide.createIcons({ root: $('#planner-add-list') });
   $('#planner-add-form').reset();
   plannerUpdateAddCount();
   $('#planner-add-modal').showModal();
@@ -1163,7 +1348,7 @@ function submitPlannerAdd(event) {
   const adhoc = $('#planner-add-name').value.trim();
   if (!picks.length && !adhoc) return;
   $('#planner-add-modal').close();
-  return updatePlannerDay(day => {
+  return updatePlannerDay(plannerAddTarget, day => {
     const taken = new Set(day.items.map(item => plannerRefFromKey(item.src?.key)).filter(Boolean));
     let added = 0;
     const push = (name, src) => { day.items.push({ id: uid(), tid: daily ? uid() : null, name, minutes, src, done: false }); added++; };
@@ -1179,48 +1364,56 @@ function submitPlannerAdd(event) {
 }
 
 function initPlanner() {
-  const panel = $('#daily-planner-panel');
-  panel.open = accordionOpen(panel);
-  // Rozwinięcie/zwinięcie zapamiętywane w IndexedDB (localStorage bywa wyłączony w aplikacjach-opakowaniach na Androidzie).
-  // Zapis włączamy dopiero po odtworzeniu stanu, żeby start aplikacji nie nadpisał ostatniego wyboru.
-  getOne('settings', PLANNER_OPEN_KEY).catch(() => null).then(stored => {
-    if (stored && typeof stored.val === 'boolean' && panel.open !== stored.val) panel.open = stored.val;
-    setTimeout(() => panel.addEventListener('toggle', () => { save('settings', { key: PLANNER_OPEN_KEY, val: panel.open }).catch(() => {}); }), 0);
-  });
-  panel.addEventListener('click', event => {
+  const host = $('#planners');
+  // Rozwinięcie/zwinięcie każdego planu zapamiętywane w IndexedDB (localStorage bywa wyłączony w aplikacjach-opakowaniach).
+  host.addEventListener('toggle', event => {
+    const panel = event.target;
+    if (!panel.classList?.contains('planner-panel')) return;
+    const planId = panel.dataset.plan;
+    if (plannerOpenKnown.get(planId) === panel.open) return;
+    plannerOpenKnown.set(planId, panel.open);
+    save('settings', { key: plannerOpenKey(planId), val: panel.open }).catch(() => {});
+  }, true);
+  host.addEventListener('click', event => {
+    if (event.target.closest('[data-planner-new]')) { event.preventDefault(); return plannerCreate(); }
     const button = event.target.closest('[data-planner-act]');
-    if (!button) return;
-    // Przyciski siedzą w <summary>: bez preventDefault przeglądarka po naszej akcji sama przełącza panel
-    // (ołówek rozwijał, a domyślna akcja od razu zwijała; "Zakończ" zwijał panel).
+    const panel = button?.closest('.planner-panel');
+    if (!button || !panel) return;
+    // Przyciski siedzą w <summary>: bez preventDefault przeglądarka po naszej akcji sama przełącza panel.
     event.preventDefault();
     event.stopPropagation();
-    const act = button.dataset.plannerAct, id = button.dataset.plannerId;
-    if (act === 'edit') return plannerSetEditing(true);
-    if (act === 'done') return plannerSetEditing(false);
-    if (act === 'add') return openPlannerAdd();
-    if (act === 'reorder') return plannerToggleReorder();
-    if (act === 'pick') { plannerTogglePick(id); return renderPlanner(); }
+    const planId = panel.dataset.plan, act = button.dataset.plannerAct, id = button.dataset.plannerId;
+    if (act === 'edit') return plannerSetEditing(planId, true);
+    if (act === 'done') return plannerSetEditing(planId, false);
+    if (act === 'add') return openPlannerAdd(planId);
+    if (act === 'reorder') return plannerToggleReorder(planId);
+    if (act === 'delete-plan') return plannerDelete(planId);
+    if (act === 'pick') { plannerTogglePick(planId, id); return renderPlanner(planId); }
     if (!['minus', 'plus', 'daily', 'remove'].includes(act)) return;
-    return updatePlannerDay(day => {
+    return updatePlannerDay(planId, day => {
       const index = day.items.findIndex(item => item.id === id);
       const item = day.items[index];
       if (!item) return false;
       if (act === 'minus' || act === 'plus') item.minutes = plannerStepMinutes(item.minutes, act === 'plus' ? 1 : -1);
       else if (act === 'daily') item.tid = item.tid ? null : uid();
       else {
-        if (item.tid && !confirm('Punkt jest codzienny i zniknie też z szablonu. Usunąć?')) return false;
+        if (item.tid && !confirm('Punkt jest codzienny i zniknie też z szablonu tego planu. Usunąć?')) return false;
         day.items.splice(index, 1);
       }
     });
   });
-  panel.addEventListener('change', event => {
-    const target = event.target;
+  host.addEventListener('change', event => {
+    const target = event.target, panel = target.closest('.planner-panel');
+    if (!panel) return;
+    const planId = panel.dataset.plan;
     if (target.matches('[data-planner-done]')) {
       const id = target.dataset.plannerDone, checked = target.checked;
-      updatePlannerDay(day => { const item = day.items.find(i => i.id === id); if (!item) return false; item.done = checked; });
-    } else if (target.id === 'planner-start') {
+      updatePlannerDay(planId, day => { const item = day.items.find(i => i.id === id); if (!item) return false; item.done = checked; });
+    } else if (target.classList.contains('planner-start')) {
       const value = target.value || PLANNER_DEFAULT_START;
-      updatePlannerDay(day => { day.startTime = value; });
+      updatePlannerDay(planId, day => { day.startTime = value; });
+    } else if (target.classList.contains('planner-name')) {
+      plannerRename(planId, target.value);
     }
   });
   $('#planner-add-list').addEventListener('change', plannerUpdateAddCount);
@@ -1228,8 +1421,47 @@ function initPlanner() {
   $('#planner-add-form').addEventListener('submit', submitPlannerAdd);
 }
 
+// Zakładki widoku "Dzisiaj": wybrana kategoria (zapamiętana w IndexedDB) i liczniki na kafelkach.
+const TODAY_TABS = ['now', 'overdue', 'plan', 'tasks'], TODAY_TAB_KEY = 'today_tab';
+let todayTab = 'tasks';
+const todayCounts = { now: 0, overdue: 0, plan: 0, tasks: 0 }, todayHas = { now: false, overdue: false };
+const plannerOpenCounts = new Map();
+function applyTodayTab() {
+  const view = $('#today-view');
+  if (!view) return;
+  const classic = document.documentElement.dataset.todayStyle === 'classic';
+  if (classic) delete view.dataset.tab; else view.dataset.tab = todayTab;
+  $$('#today-tabs .tt').forEach(button => { const on = button.dataset.tab === todayTab; button.classList.toggle('is-active', on); button.setAttribute('aria-pressed', String(on)); });
+  const empty = $('#today-tab-empty');
+  const message = classic ? '' : todayTab === 'now' && !todayHas.now ? 'Brak wydarzeń w najbliższych 5 dniach.' : todayTab === 'overdue' && !todayHas.overdue ? 'Brak zaległych wydarzeń. 🎉' : '';
+  if (empty) { empty.textContent = message; empty.hidden = !message; }
+}
+function updateTodayTabs(partial = {}) {
+  Object.assign(todayCounts, partial);
+  $$('#today-tabs .tt').forEach(button => {
+    const count = Math.max(0, todayCounts[button.dataset.tab] || 0);
+    button.querySelector('.tt-num').textContent = count;
+    button.querySelector('.tt-count').textContent = count;
+    button.toggleAttribute('data-zero', !count);
+  });
+  applyTodayTab();
+}
+async function initTodayTabs() {
+  const stored = await getOne('settings', TODAY_TAB_KEY).catch(() => null);
+  if (TODAY_TABS.includes(stored?.val)) todayTab = stored.val;
+  $('#today-tabs').addEventListener('click', event => {
+    const button = event.target.closest('.tt');
+    if (!button) return;
+    todayTab = button.dataset.tab;
+    applyTodayTab();
+    save('settings', { key: TODAY_TAB_KEY, val: todayTab }).catch(() => {});
+  });
+  if (window.lucide) lucide.createIcons({ root: $('#today-tabs') });
+  updateTodayTabs();
+}
+
 async function renderTodayV2() {
-  renderPlanner();
+  renderPlanners();
   const [groupsRaw, holidays, config, completions, settingsRecords] = await Promise.all([all('groups'), all('vacations'), settings(), all('completions'), all('settings')]);
   const isGrouped = !!(settingsRecords || []).find(s => s.key === 'today_grouped_view')?.val;
   const groups = (groupsRaw || []).map(normalized);
@@ -1299,6 +1531,10 @@ async function renderTodayV2() {
   const emptyTodayEl = $('#empty-today'); if (emptyTodayEl) emptyTodayEl.hidden = holidaySet.has(current) || items.length > 0 || pausedOverdue.length > 0;
   const summaryEl = $('#summary');
   if (summaryEl) summaryEl.innerHTML = holidaySet.has(current) ? '<b>📋 Zadania</b><span class="text-sm font-bold text-teal-300">Dzień wolny</span>' : `<b>📋 Zadania dziś</b><span class="text-sm font-bold text-teal-300">${items.filter(i => i.completed || todayDict.get(i.task.id)?.is_completed || isTaskCompleted(compMap, current, i.group.id, i.task.id)).length} z ${items.length} wykonane</span>`;
+
+  // Licznik zakładki "Zadania": niewykonane dzisiejsze + niewykonane zaległe.
+  const isTodayDone = i => i.completed || todayDict.get(i.task.id)?.is_completed || isTaskCompleted(compMap, current, i.group.id, i.task.id);
+  updateTodayTabs({ tasks: holidaySet.has(current) ? 0 : items.filter(i => !isTodayDone(i)).length + overdue.filter(i => !i.completed).length });
 
   const backlogPanel = $('#backlog-panel');
   if (backlogPanel) {
@@ -1429,6 +1665,7 @@ async function renderTodayV2() {
       input.checked = !checked;
       return say('Nie udało się zapisać stanu zadania');
     }
+    updateTodayTabs({ tasks: todayCounts.tasks + (checked ? -1 : 1) });
     const card = input.closest('article');
     if (card) {
       card.classList.toggle('opacity-60', checked);
@@ -1448,6 +1685,7 @@ async function renderTodayV2() {
       input.checked = !checked;
       return say('Nie udało się zapisać stanu zadania');
     }
+    updateTodayTabs({ tasks: todayCounts.tasks + (checked ? -1 : 1) });
     const label = input.closest('label');
     if (label) {
       label.classList.toggle('opacity-60', checked);
@@ -1863,6 +2101,9 @@ async function renderReminders() {
 
   overdue.sort((left, right) => left.date.localeCompare(right.date));
   windowRows.sort((left, right) => left.date.localeCompare(right.date));
+  todayHas.now = windowRows.length > 0;
+  todayHas.overdue = overdue.length > 0;
+  updateTodayTabs({ now: windowRows.filter(row => !row.done).length, overdue: overdue.filter(row => !row.done).length });
 
   const eventsPanel = $('#today-events-critical');
   if (eventsPanel) {
@@ -1952,8 +2193,9 @@ const APP_THEMES = [
 ];
 const APP_FONTS = [{ id: 'system', name: 'System Rounded' }, { id: 'sans', name: 'Clean Sans' }, { id: 'mono', name: 'Mono Terminal' }, { id: 'compact', name: 'Compact' }];
 const APP_SCALES = [{ id: 'compact', name: 'Kompaktowy' }, { id: 'normal', name: 'Standardowy' }, { id: 'large', name: 'Powiększony' }];
-const APP_PREF_LISTS = { app_theme: APP_THEMES, app_typography: APP_FONTS, app_text_scale: APP_SCALES };
-const APP_PREF_DEFAULTS = { app_theme: 'teal', app_typography: 'system', app_text_scale: 'normal' };
+const APP_TODAY_STYLES = [{ id: 'flat', name: 'Modern Flat' }, { id: 'bento', name: 'Bento Grid' }, { id: 'glass', name: 'Soft Glass' }, { id: 'dark', name: 'Dark Active' }, { id: 'classic', name: 'Klasyczny (bez zakładek)' }];
+const APP_PREF_LISTS = { app_theme: APP_THEMES, app_typography: APP_FONTS, app_text_scale: APP_SCALES, app_today_style: APP_TODAY_STYLES };
+const APP_PREF_DEFAULTS = { app_theme: 'teal', app_typography: 'system', app_text_scale: 'normal', app_today_style: 'flat' };
 let activePrefs = { ...APP_PREF_DEFAULTS };
 
 async function loadAppPrefs() {
@@ -1968,6 +2210,8 @@ function applyAppPrefs(prefs) {
   root.dataset.theme = prefs.app_theme;
   root.dataset.font = prefs.app_typography;
   root.dataset.scale = prefs.app_text_scale;
+  root.dataset.todayStyle = prefs.app_today_style;
+  applyTodayTab();
   $('meta[name="theme-color"]').content = APP_THEMES.find(t => t.id === prefs.app_theme).base;
   try { localStorage.setItem('rotask_prefs', JSON.stringify(prefs)); } catch {}
 }
@@ -1978,6 +2222,7 @@ function renderAppearance() {
   const pills = (key, list) => list.map(o => `<button type="button" data-pref-key="${key}" data-pref-val="${o.id}" aria-pressed="${o.id === current[key]}" class="rounded-full border-2 px-3.5 py-1.5 text-sm font-bold transition ${o.id === current[key] ? 'border-teal-700 bg-teal-700 text-white' : 'border-slate-200 bg-white text-slate-700 hover:border-teal-400'}">${o.name}</button>`).join('');
   $('#font-pills').innerHTML = pills('app_typography', APP_FONTS);
   $('#scale-pills').innerHTML = pills('app_text_scale', APP_SCALES);
+  $('#today-style-pills').innerHTML = pills('app_today_style', APP_TODAY_STYLES);
 }
 
 async function setAppPref(key, val) {
@@ -2161,8 +2406,9 @@ async function boot() {
   applyAppPrefs(await loadAppPrefs());
   renderAppearance();
   $('#settings-view').addEventListener('click', e => { const btn = e.target.closest('[data-pref-key]'); if (btn) setAppPref(btn.dataset.prefKey, btn.dataset.prefVal); });
-  // ikony dolnej nawigacji są statyczne (nie odświeżają się przy renderach widoków), więc inicjalizujemy je raz
-  if (window.lucide) lucide.createIcons({ root: $('nav') });
+  // ikony dolnej nawigacji są statyczne, więc inicjalizujemy je raz - po id: $('nav') trafiał w pasek zakładek "Dzisiaj"
+  // (pierwszy <nav> na stronie) i dolny pasek zostawał bez ikon.
+  if (window.lucide) lucide.createIcons({ root: $('#bottom-nav') });
 
   // Obsługa przycisków Rozwiń wszystkie / Zwiń wszystkie w widoku Edycja
   $('#expand-all').onclick = () => {
@@ -2492,6 +2738,7 @@ async function boot() {
 
   $$('[data-close]').forEach(b => b.onclick = () => $(`#${b.dataset.close}`).close());
   initPlanner();
+  await initTodayTabs();
   await renderAll();
 }
 window.addEventListener('load', boot, { once: true });
